@@ -48,9 +48,7 @@ export function RenderCart() {
 
     const checkoutBtn = container.querySelector('#checkoutBtn');
     checkoutBtn.addEventListener('click', () => {
-        clearLocalStorage();
-        showToast('¡Compra finalizada!');
-        RenderCart();
+        window.dispatchEvent(new CustomEvent('open-checkout'));
     });
 
     const clearBtn = container.querySelector('#clearCartBtn');

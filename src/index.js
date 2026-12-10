@@ -2,6 +2,7 @@ import { RenderCards, filterByCategory, filterBySearch } from "./components/card
 import { initLocalStorege } from "./components/storage/storage.js";
 import { RenderCart } from "./components/cart.js";
 import { CATEGORIES } from "./components/categories.js";
+import { RenderCheckout } from "./components/checkout.js";
 
 initLocalStorege();
 RenderCards();
@@ -9,6 +10,7 @@ RenderCart();
 populateCategories();
 setupSearch();
 setupNav();
+setupCheckout();
 
 function populateCategories() {
     const menu = document.querySelector('#categoriesMenu');
@@ -88,13 +90,33 @@ function setupNav() {
 function showSection(section) {
     const products = document.querySelector('#products-list');
     const contact = document.querySelector('#contacto');
+    const checkout = document.querySelector('#checkout');
+
+    contact.classList.add('d-none');
+    products.classList.remove('d-none');
+    checkout.classList.add('d-none');
+
     if (section === 'contact') {
         products.classList.add('d-none');
         contact.classList.remove('d-none');
-    } else {
-        contact.classList.add('d-none');
-        products.classList.remove('d-none');
+    } else if (section === 'checkout') {
+        products.classList.add('d-none');
+        checkout.classList.remove('d-none');
     }
+}
+
+function setupCheckout() {
+    window.addEventListener('open-checkout', () => {
+        RenderCheckout();
+        showSection('checkout');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        const offcanvasEl = document.querySelector('#offcanvasRight');
+        if (offcanvasEl && window.bootstrap) {
+            const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if (offcanvas) offcanvas.hide();
+        }
+    });
 }
 
 function resetFilters() {

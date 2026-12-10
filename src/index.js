@@ -117,6 +117,12 @@ function setupCheckout() {
             if (offcanvas) offcanvas.hide();
         }
     });
+
+    window.addEventListener('cancel-checkout', () => {
+        showSection('products');
+        resetFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 }
 
 function resetFilters() {

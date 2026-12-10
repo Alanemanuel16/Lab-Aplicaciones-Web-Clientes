@@ -82,7 +82,8 @@ export function RenderCheckout() {
             </div>
           </div>
 
-          <div class="d-flex justify-content-end">
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-danger text-white" id="cancelCheckoutBtn1">Cancelar compra</button>
             <button class="btn btn-dark" id="goToPaymentBtn">Continuar al pago</button>
           </div>
         </div>
@@ -155,7 +156,10 @@ export function RenderCheckout() {
           </div>
 
           <div class="d-flex justify-content-between gap-2">
-            <button class="btn btn-outline-dark" id="backToDataBtn">Volver</button>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-dark" id="backToDataBtn">Volver</button>
+              <button class="btn btn-danger text-white" id="cancelCheckoutBtn2">Cancelar compra</button>
+            </div>
             <button class="btn btn-success" id="confirmOrderBtn">Realizar pedido</button>
           </div>
           <div id="checkoutMessage" class="mt-3"></div>
@@ -190,7 +194,16 @@ function bindCheckoutEvents() {
     const goToPaymentBtn = document.querySelector('#goToPaymentBtn');
     const backToDataBtn = document.querySelector('#backToDataBtn');
     const confirmOrderBtn = document.querySelector('#confirmOrderBtn');
+    const cancelCheckoutBtn1 = document.querySelector('#cancelCheckoutBtn1');
+    const cancelCheckoutBtn2 = document.querySelector('#cancelCheckoutBtn2');
     const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+
+    const cancelCheckout = () => {
+        window.dispatchEvent(new CustomEvent('cancel-checkout'));
+    };
+
+    cancelCheckoutBtn1.addEventListener('click', cancelCheckout);
+    cancelCheckoutBtn2.addEventListener('click', cancelCheckout);
 
     goToPaymentBtn.addEventListener('click', () => {
         const email = document.querySelector('#coEmail').value.trim();
